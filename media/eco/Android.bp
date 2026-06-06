@@ -77,16 +77,15 @@ cc_library_shared {
         export_aidl_headers: true,
     },
 
-    cflags: [
-        "-Wall",
-        "-Werror",
-    ],
-
     local_include_dirs: [
         "include",
     ],
     export_include_dirs: [
         "include",
+    ],
+    header_libs: [
+        "libcodec2_headers",
+        "libhardware_headers",
     ],
     whole_static_libs: [
         "libmedia_ecoservice_ecodata",
@@ -97,7 +96,6 @@ cc_library_shared {
         "libcutils",
         "liblog",
         "libutils",
-        "libcodec2_hidl@1.0",
     ],
     export_shared_lib_headers: [
         "libbinder_ndk",
